@@ -100,6 +100,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 </div>
 </sc-for>
 <div style="font-size:12px;color:#5B635F;text-align:center;padding:4px 0">Missed days stay missed. Past days can't be edited.</div>
+<div style="display:flex;gap:8px;padding-top:8px">
+<button onClick="{{ doExport }}" style="flex:1;height:44px;border-radius:14px;background:#fff;border:1px solid #D9DDDA;font-size:14px;font-weight:600;color:#1F6F54">Export backup</button>
+<button onClick="{{ doImport }}" style="flex:1;height:44px;border-radius:14px;background:#fff;border:1px solid #D9DDDA;font-size:14px;font-weight:600;color:#1B1F1D">Import backup</button>
+</div>
 </sc-if>
 
 <sc-if value="{{showProgress}}" hint-placeholder-val="{{ false }}">
@@ -108,6 +112,38 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 <button onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{v.style}}">{{v.label}}</button>
 </sc-for>
 </div>
+
+<sc-if value="{{showPDay}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<button onClick="{{ dPrev }}" disabled="{{ dPrevOff }}" aria-label="Previous day" style="width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;opacity:{{dPrevOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1F1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div style="text-align:center"><div style="font-size:18px;font-weight:700">{{dTitle}}</div><div style="font-size:13px;color:#5B635F">{{dSub}}</div></div>
+<button onClick="{{ dNext }}" disabled="{{ dNextOff }}" aria-label="Next day" style="width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;opacity:{{dNextOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1F1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div style="background:linear-gradient(155deg,#2A8566 0%,#1F6F54 45%,#134C3A 100%);color:#fff;border-radius:24px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;opacity:0.85">Habits</div><div style="font-size:22px;font-weight:700">{{dSummary}}</div></div>
+<div style="font-size:36px;font-weight:700;letter-spacing:-1px">{{dPct}}</div>
+</div>
+<div style="font-size:15px;font-weight:700;padding-top:4px">Habits</div>
+<sc-if value="{{dNoHabits}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;color:#5B635F">No habits on this day.</div>
+</sc-if>
+<sc-for list="{{dHabits}}" as="h" hint-placeholder-count="3">
+<div style="background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
+<div style="font-size:15px;font-weight:600;min-width:0">{{h.name}}</div>
+<div style="{{h.style}}">{{h.label}}</div>
+</div>
+</sc-for>
+<div style="font-size:15px;font-weight:700;padding-top:4px">Tasks and appointments</div>
+<sc-if value="{{dNoTasks}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;color:#5B635F">Nothing planned on this day.</div>
+</sc-if>
+<sc-for list="{{dTasks}}" as="k" hint-placeholder-count="2">
+<div style="background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="font-size:15px;font-weight:600">{{k.title}}</div><div style="font-size:12px;color:#5B635F">{{k.meta}}</div></div>
+<div style="{{k.style}}">{{k.label}}</div>
+</div>
+</sc-for>
+</sc-if>
 
 <sc-if value="{{showPMonth}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:center;justify-content:space-between">
@@ -180,8 +216,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 </sc-if>
 
 <sc-if value="{{showPYear}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<button onClick="{{ pPrev }}" disabled="{{ pPrevOff }}" aria-label="Previous year" style="width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;opacity:{{pPrevOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1F1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div style="font-size:18px;font-weight:700">{{yLabel}}</div>
+<button onClick="{{ pNext }}" disabled="{{ pNextOff }}" aria-label="Next year" style="width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;opacity:{{pNextOp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1F1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
 <div style="background:linear-gradient(155deg,#2A8566 0%,#1F6F54 45%,#134C3A 100%);color:#fff;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 28px rgba(31,111,84,0.28)">
-<div style="font-size:13px;font-weight:500;opacity:0.85">{{yLabel}}</div>
+<div style="font-size:13px;font-weight:500;opacity:0.85">Completed</div>
 <div style="font-size:40px;font-weight:700;letter-spacing:-1px">{{yPct}}</div>
 <div style="font-size:13px;opacity:0.85">{{yText}}</div>
 </div>
@@ -345,7 +386,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 </sc-for>
 
 <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:4px">
-<h2 style="margin:0;font-size:18px;font-weight:700">Spending by category</h2>
+<h2 style="margin:0;font-size:18px;font-weight:700">Spending</h2>
 <div style="font-size:13px;color:#5B635F">SAR {{spentTotal}}</div>
 </div>
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
@@ -360,6 +401,16 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 </div>
 </button>
 </sc-for>
+<sc-if value="{{hasPay}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-shadow:0 1px 2px rgba(27,31,29,0.06);border-left:4px solid #7A1F4F">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<div style="font-size:16px;font-weight:600">Card payments</div>
+<div style="font-size:12px;color:#5B635F">{{paySub}}</div>
+</div>
+<div style="font-size:16px;font-weight:700;white-space:nowrap">{{payAmt}}</div>
+</div>
+<div style="font-size:12px;color:#5B635F;padding:0 4px">Paying a card settles purchases already counted in the categories, so it is not added to the total above.</div>
+</sc-if>
 <sc-if value="{{noCats}}" hint-placeholder-val="{{ false }}">
 <div style="background:#fff;border-radius:20px;padding:18px;font-size:15px;color:#5B635F;line-height:1.5">No categories yet. Build your own, for example Bills or Food, then add items inside them.</div>
 </sc-if>
@@ -905,9 +956,9 @@ All cards
 <input type="text" inputmode="decimal" value="{{pAmount}}" onInput="{{ setPAmount }}" placeholder="0" style="height:52px;box-sizing:border-box;border-radius:14px;border:1px solid #D9D4C7;background:#fff;padding:0 14px;font:inherit;font-size:22px;font-weight:700;color:#1B1F1D">
 </label>
 <div style="display:flex;flex-direction:column;gap:8px">
-<div style="font-size:13px;font-weight:600;color:#5B635F">Take it from which income?</div>
-<sc-if value="{{vNoIncome}}" hint-placeholder-val="{{ false }}">
-<div style="font-size:14px;color:#5B635F">No income added this month. Add an income first, then come back.</div>
+<div style="font-size:13px;font-weight:600;color:#5B635F">Pay it from which income or card?</div>
+<sc-if value="{{pNoSrc}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:14px;color:#5B635F">Nothing to pay from yet. Add an income or another card first.</div>
 </sc-if>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <sc-for list="{{pIncomeChips}}" as="c" hint-placeholder-count="2">
@@ -915,7 +966,7 @@ All cards
 </sc-for>
 </div>
 </div>
-<div style="font-size:13px;color:#5B635F">The card balance goes up by this amount and your income left goes down by the same amount.</div>
+<div style="font-size:13px;color:#5B635F">The card balance goes up by this amount. The money comes out of the income or card you picked.</div>
 <sc-if value="{{pOver}}" hint-placeholder-val="{{ false }}">
 <div style="font-size:14px;font-weight:600;color:#B4540A;background:#FBEBDD;border-radius:12px;padding:10px 12px">{{pOverText}}</div>
 </sc-if>
@@ -1036,6 +1087,26 @@ window.nwaBoot=function(Component,tplText,KEY,KEYS){
   }
   comp.__changed=function(){render();clearTimeout(timer);timer=setTimeout(save,300);};
   window.__nwa=comp;
+  window.nwaExport=function(){
+    var o={app:'nwa',v:2,at:new Date().toISOString()};KEYS.forEach(function(k){o[k]=comp.state[k];});
+    var txt=JSON.stringify(o);var name='nwa-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    try{var file=new File([txt],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Nwa backup'}).catch(function(){});return;}}catch(e){}
+    try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();return;}catch(e){}
+    try{navigator.clipboard.writeText(txt);alert('Backup copied. Paste it into Notes to keep it.');}catch(e){alert('Could not export.');}
+  };
+  window.nwaImport=function(){
+    var inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';
+    inp.onchange=function(){var fl=inp.files&&inp.files[0];if(!fl)return;var r=new FileReader();
+      r.onload=function(){var d;try{d=JSON.parse(r.result);}catch(e){alert('This file is not a valid backup.');return;}
+        if(!d||d.app!=='nwa'){alert('This file is not a Nwa backup.');return;}
+        if(!confirm('Replace everything in the app with this backup?'))return;
+        KEYS.forEach(function(k){if(d[k]!==undefined)comp.state[k]=d[k];});
+        try{var o={};KEYS.forEach(function(k){o[k]=comp.state[k];});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+        comp.__changed();alert('Backup restored.');};
+      r.readAsText(fl);};
+    inp.click();
+  };
   document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
   render();
 };
@@ -1047,7 +1118,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      tab: 'today', tView: 'habits', pYm: '', pMode: 'month', filter: 'all', sheet: null, selDate: '', calYm: '',
+      tab: 'today', tView: 'habits', pYm: '', pDay: '', pMode: 'month', filter: 'all', sheet: null, selDate: '', calYm: '',
       log: {},
       habits: [],
       tasks: [],
@@ -1190,10 +1261,11 @@ class Component extends DCLogic {
       return { hs: hs, wk: wk, d: aD, m: aM, pct: (aD + aM) > 0 ? Math.round((aD / (aD + aM)) * 100) : -1, best: best };
     };
     const firstYm = allHabits.length ? allHabits.map((h) => h.created.slice(0, 7)).sort()[0] : todayYm;
-    let pm = s.pYm || todayYm; if (pm > todayYm) pm = todayYm; if (pm < firstYm) pm = firstYm;
+    const loYm = shiftYm(todayYm, -36), hiYm = shiftYm(todayYm, 12), pStep = s.pMode === 'year' ? 12 : 1;
+    let pm = s.pYm || todayYm; if (pm > hiYm) pm = hiYm; if (pm < loYm) pm = loYm;
     const pq = ymParts(pm);
     const cur = monthStats(pm);
-    const prev = pm > firstYm ? monthStats(shiftYm(pm, -1)) : null;
+    const prev = monthStats(shiftYm(pm, -1));
     const circ = 339.29;
     const pPctVal = cur.pct < 0 ? 0 : cur.pct;
     const deltaOf = (a, b) => (b && b.pct >= 0 && a.pct >= 0) ? (a.pct - b.pct) : null;
@@ -1216,6 +1288,18 @@ class Component extends DCLogic {
     });
     const dayBars = cur.wk.map((x, i) => { const p = (x.d + x.m) > 0 ? Math.round((x.d / (x.d + x.m)) * 100) : 0;
       return { label: dayNames[i], width: p + '%', pct: (x.d + x.m) > 0 ? p + '%' : '-', color: p >= 70 ? '#1F6F54' : (p >= 45 ? '#8FB8A8' : '#D9A06B') }; });
+    const dLo = addDays(todayIso, -1095), dHi = addDays(todayIso, 365);
+    let dy = s.pDay || todayIso; if (dy > dHi) dy = dHi; if (dy < dLo) dy = dLo;
+    const chipSt = (bg, fg) => 'padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;background:' + bg + ';color:' + fg + ';';
+    const dHabitRows = []; let dDone = 0, dCount = 0;
+    allHabits.forEach((h) => { const k = stIso(h, dy); if (k === 'u' && dy < h.created) return;
+      if (k === 'd') { dDone++; dCount++; dHabitRows.push({ name: h.name, label: 'Done', style: chipSt('#1F6F54', '#fff') }); }
+      else if (k === 'm') { dCount++; dHabitRows.push({ name: h.name, label: 'Missed', style: chipSt('#FBEBDD', '#B4540A') }); }
+      else if (k === 'p') { dCount++; dHabitRows.push({ name: h.name, label: 'Pending', style: chipSt('#F1EEE6', '#1B1F1D') }); }
+      else if (k === 'r') dHabitRows.push({ name: h.name, label: 'Rest day', style: chipSt('#F1EEE6', '#5B635F') });
+      else { dCount++; dHabitRows.push({ name: h.name, label: 'Upcoming', style: chipSt('#F1EEE6', '#5B635F') }); } });
+    const dTaskRows = s.tasks.filter((x) => x.date === dy).sort((a, b) => (a.time || '99').localeCompare(b.time || '99')).map((x) => ({ title: x.title, meta: x.time || 'No time',
+      label: x.done ? 'Done' : (dy < todayIso ? 'Not done' : 'To do'), style: x.done ? chipSt('#1F6F54', '#fff') : (dy < todayIso ? chipSt('#FBEBDD', '#B4540A') : chipSt('#F1EEE6', '#1B1F1D')) }));
     const dayHeads = dayNames.map((l) => ({ label: l }));
     const insights = [];
     if (cur.pct >= 0) {
@@ -1236,7 +1320,7 @@ class Component extends DCLogic {
     const yearBars = yStats.map((x, m) => ({ label: mNames[m].charAt(0), pct: x && x.pct >= 0 ? String(x.pct) : '', h: x && x.pct >= 0 ? Math.max(6, Math.round(x.pct * 0.8)) + 'px' : '4px',
       color: !x ? '#ECE8DF' : (m === pq[1] ? '#1F6F54' : '#8FB8A8'), aria: mNames[m], pick: () => { if (x) this.setState({ pYm: ymOf(pq[0], m), pMode: 'month' }); } }));
     const yHabits = allHabits.map((h, hi) => ({ name: h.name, cells: yStats.map((x) => { const v = x ? x.hs[hi].pct : -1; return { label: v >= 0 ? String(v) : '', style: shade(v) }; }) }));
-    const pModeChips = [['month','Month'],['year','Year']].map((o) => { const on = s.pMode === o[0];
+    const pModeChips = [['day','Day'],['month','Month'],['year','Year']].map((o) => { const on = s.pMode === o[0];
       return { label: o[1], on: on, style: 'flex:1;height:40px;border-radius:11px;font-size:14px;font-weight:700;' + (on ? 'background:#fff;color:#1B1F1D;box-shadow:0 1px 3px rgba(27,31,29,0.12);' : 'background:transparent;color:#5B635F;'), pick: () => this.setState({ pMode: o[0] }) }; });
     const tViewChips = [['habits','Today'],['progress','Progress']].map((o) => { const on = s.tView === o[0];
       return { label: o[1], on: on, style: 'flex:1;' + chip(on), pick: () => this.setState({ tView: o[0] }) }; });
@@ -1326,9 +1410,10 @@ class Component extends DCLogic {
     const mAdds = s.adds.filter((a) => a.month === mk);
     const mInc = s.incomes.filter((i) => i.month === mk);
     const incomeTotal = sum(mInc, (i) => i.amount);
-    const cardSpend = sum(mTx.filter((t) => t.via !== 'income' && t.via !== 'saving'), (t) => t.amount);
+    const mPayInc = mPay.filter((p) => !p.fromCard);
+    const cardSpend = sum(mTx.filter((t) => t.via !== 'income' && t.via !== 'saving'), (t) => t.amount) + sum(mPay.filter((p) => p.fromCard), (p) => p.amount);
     const outIncome = sum(mTx.filter((t) => t.via === 'income'), (t) => t.amount);
-    const outPay = sum(mPay, (p) => p.amount);
+    const outPay = sum(mPayInc, (p) => p.amount);
     const outAdds = sum(mAdds, (a) => a.amount);
     const incomeLeft = incomeTotal - outIncome - outPay - outAdds;
     const spentTotal = sum(mTx, (t) => t.amount);
@@ -1362,7 +1447,7 @@ class Component extends DCLogic {
     const catTxns = catTx.slice().sort((a, b) => b.day - a.day).map(txRow);
 
     const cardCalc = (c) => {
-      const spent = sum(s.txns.filter((t) => t.via === c.id), (t) => t.amount);
+      const spent = sum(s.txns.filter((t) => t.via === c.id), (t) => t.amount) + sum(s.payments.filter((p) => p.fromCard === c.id), (p) => p.amount);
       const paid = sum(s.payments.filter((p) => p.card === c.id), (p) => p.amount);
       const remaining = c.limit - (c.opening || 0) - spent + paid;
       const used = Math.max(0, Math.min(100, Math.round(((c.limit - remaining) / c.limit) * 100)));
@@ -1383,7 +1468,8 @@ class Component extends DCLogic {
     let cardEvents = [];
     if (curCard) {
       const ev = s.txns.filter((t) => t.via === curCard.id).map((t) => ({ m: t.month, d: t.day, r: Object.assign(txRow(t), { amount: '-' + fmt(t.amount), color: '#1B1F1D', title: (t.item || t.cat) + (t.note ? ' · ' + t.note : '') }) }))
-        .concat(s.payments.filter((p) => p.card === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Payment', meta: p.day + ' ' + ymShort(p.month) + ' · From ' + incLabelById(p.src), amount: '+' + fmt(p.amount), color: GREEN } })));
+        .concat(s.payments.filter((p) => p.card === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Payment', meta: p.day + ' ' + ymShort(p.month) + ' · From ' + (p.fromCard ? cardName(p.fromCard) : incLabelById(p.src)), amount: '+' + fmt(p.amount), color: GREEN } })))
+        .concat(s.payments.filter((p) => p.fromCard === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Paid ' + cardName(p.card), meta: p.day + ' ' + ymShort(p.month), amount: '-' + fmt(p.amount), color: '#1B1F1D' } })));
       ev.sort((a, b) => (a.m === b.m ? b.d - a.d : (a.m < b.m ? 1 : -1)));
       cardEvents = ev.map((e) => e.r);
     }
@@ -1420,7 +1506,8 @@ class Component extends DCLogic {
       if (a > 0) dashRaw.push({ label: c.name, sub: 'Paid from income', amount: a, color: catColor(c.name) }); });
     const addBy = {}; mAdds.forEach((a) => { const k = savingName(a.saving); addBy[k] = (addBy[k] || 0) + a.amount; });
     if (outAdds > 0) dashRaw.push({ label: 'Savings', sub: Object.keys(addBy).map((k) => k + ' ' + fmt(addBy[k])).join(' · '), amount: outAdds, color: '#2F5D9E' });
-    const payBy = {}; mPay.forEach((p) => { const k = cardName(p.card); payBy[k] = (payBy[k] || 0) + p.amount; });
+    const payAll = {}; mPay.forEach((p) => { const k = cardName(p.card); payAll[k] = (payAll[k] || 0) + p.amount; });
+    const payBy = {}; mPayInc.forEach((p) => { const k = cardName(p.card); payBy[k] = (payBy[k] || 0) + p.amount; });
     if (outPay > 0) dashRaw.push({ label: 'Card payments', sub: Object.keys(payBy).map((k) => k + ' ' + fmt(payBy[k])).join(' · '), amount: outPay, color: '#7A1F4F' });
     if (incomeLeft > 0) dashRaw.push({ label: 'Still left', sub: 'Not spent or saved yet', amount: incomeLeft, color: '#9AA39E' });
     const dashTotal = Math.max(incomeTotal, sum(dashRaw.filter((r) => r.label !== 'Still left'), (r) => r.amount));
@@ -1485,12 +1572,17 @@ class Component extends DCLogic {
     const cDueValid = cd.due.trim() === '' || !!parseFree(cd.due);
     const cOk = cd.name.trim().length > 0 && cLim > 0 && cAvValid && cDueValid;
     const cHelp = !cDueValid ? 'Check the due date, for example 14/12 or 5 Dec.' : !cAvValid ? 'The available balance must be between 0 and the limit.' : (cAvText === '' ? 'Leave it empty if nothing is used. The balance then equals the limit.' : 'Already used: SAR ' + fmt(cLim - cAv) + '. New purchases lower the balance, payments raise it back.');
-    const pd = s.pDraft; const pOk = num(pd.amount) > 0 && pd.src !== '';
+    const pd = s.pDraft; const pOk = num(pd.amount) > 0 && pd.src !== '' && !(pd.src === 'card:' + (curCard ? curCard.id : ''));
     const pSrcInc = novInc.filter((i) => i.id === pd.src)[0];
     const pOver = pSrcInc ? Math.max(0, num(pd.amount) - (pSrcInc.amount - incomeUsed(pSrcInc.id))) : 0;
-    const pOverText = pOver > 0 ? ('This goes over that income by SAR ' + fmt(pOver) + '. You can still save it.') : '';
+    const pSrcCard = pd.src.indexOf('card:') === 0 ? s.cards.filter((c) => c.id === pd.src.slice(5))[0] : null;
+    const pOverC = pSrcCard ? Math.max(0, num(pd.amount) - cardCalc(pSrcCard).remaining) : 0;
+    const pOverAll = pOver + pOverC;
+    const pOverText = pOver > 0 ? ('This goes over that income by SAR ' + fmt(pOver) + '. You can still save it.') : (pOverC > 0 ? ('This goes over the available balance of ' + pSrcCard.name + ' by SAR ' + fmt(pOverC) + '. You can still save it.') : '');
     const pIncomeChips = novInc.map((i) => { const on = pd.src === i.id; return { label: incLabel(i) + ' · ' + fmt(i.amount - incomeUsed(i.id)), on: on, style: chip(on),
-      pick: () => this.setState({ pDraft: Object.assign({}, pd, { src: i.id }) }) }; });
+      pick: () => this.setState({ pDraft: Object.assign({}, pd, { src: i.id }) }) }; })
+      .concat(s.cards.filter((c) => !curCard || c.id !== curCard.id).map((c) => { const on = pd.src === 'card:' + c.id; return { label: 'Card ' + c.name + ' · ' + fmt(cardCalc(c).remaining), on: on, style: chip(on),
+        pick: () => this.setState({ pDraft: Object.assign({}, pd, { src: 'card:' + c.id }) }) }; }));
     const vd = s.vDraft; const vOk = num(vd.amount) > 0 && vd.src !== '';
     const vSrcInc = novInc.filter((i) => i.id === vd.src)[0];
     const vOver = vSrcInc ? Math.max(0, num(vd.amount) - (vSrcInc.amount - incomeUsed(vSrcInc.id))) : 0;
@@ -1516,10 +1608,15 @@ class Component extends DCLogic {
     const inFinance = s.tab === 'finance';
     return {
       dateLine: dateLines[s.tab], title: titles[s.tab],
+      showPDay: s.pMode === 'day', dTitle: longDate(dy), dSub: dy === todayIso ? 'Today' : (dy === addDays(todayIso, -1) ? 'Yesterday' : (dy > todayIso ? 'Upcoming' : isoParts(dy)[0] + '')),
+      dPrev: () => this.setState({ pDay: addDays(dy, -1) }), dNext: () => this.setState({ pDay: addDays(dy, 1) }),
+      dPrevOff: dy <= dLo, dNextOff: dy >= dHi, dPrevOp: dy <= dLo ? '0.35' : '1', dNextOp: dy >= dHi ? '0.35' : '1',
+      dSummary: dy > todayIso ? 'Not started yet' : dDone + ' of ' + dCount + ' done', dPct: dy > todayIso || dCount === 0 ? '-' : Math.round(dDone / dCount * 100) + '%',
+      dHabits: dHabitRows, dNoHabits: dHabitRows.length === 0, dTasks: dTaskRows, dNoTasks: dTaskRows.length === 0,
       showToday: s.tab === 'today', showTodayMain: s.tView === 'habits', showProgress: s.tView === 'progress', tViewChips: tViewChips, pModeChips: pModeChips, showPMonth: s.pMode === 'month', showPYear: s.pMode === 'year', pHabits: pHabits, dayHeads: dayHeads, dayBars: dayBars, insights: insights,
-        pMonthName: ymLong(pm), pMonthSub: pm === todayYm ? 'Up to today, ' + TDd + ' ' + mNames[TMo] : 'Full month', yLabel: pq[0] + (pq[0] === TY ? ' so far' : ''),
-        pPrev: () => this.setState({ pYm: shiftYm(pm, -1) }), pNext: () => this.setState({ pYm: shiftYm(pm, 1) }),
-        pPrevOff: pm <= firstYm, pNextOff: pm >= todayYm, pPrevOp: pm <= firstYm ? '0.35' : '1', pNextOp: pm >= todayYm ? '0.35' : '1',
+        pMonthName: ymLong(pm), pMonthSub: pm === todayYm ? 'Up to today, ' + TDd + ' ' + mNames[TMo] : (pm > todayYm ? 'Upcoming month' : 'Full month'), yLabel: pq[0] + (pq[0] === TY ? ' so far' : (pq[0] > TY ? ' (upcoming)' : '')),
+        pPrev: () => this.setState({ pYm: shiftYm(pm, -pStep) }), pNext: () => this.setState({ pYm: shiftYm(pm, pStep) }),
+        pPrevOff: shiftYm(pm, -pStep) < loYm, pNextOff: shiftYm(pm, pStep) > hiYm, pPrevOp: shiftYm(pm, -pStep) < loYm ? '0.35' : '1', pNextOp: shiftYm(pm, pStep) > hiYm ? '0.35' : '1',
         ringDash: Math.round(pPctVal / 100 * circ * 10) / 10 + ' ' + circ, pPct: cur.pct < 0 ? '-' : cur.pct + '%', pDone: cur.d, pMissed: cur.m, pStreak: cur.best.len + (cur.best.len === 1 ? ' day' : ' days'),
         pDelta: dOverall === null ? 'First month on record' : dText(dOverall) + ' vs ' + mNames[ymParts(shiftYm(pm, -1))[1]],
         yPct: (yD + yM) > 0 ? Math.round(yD / (yD + yM) * 100) + '%' : '-', yText: yD + ' days done, ' + yM + ' missed', yearBars: yearBars, yHabits: yHabits, showCalendar: s.tab === 'calendar', showGoals: s.tab === 'goals', showFinance: inFinance,
@@ -1567,6 +1664,8 @@ class Component extends DCLogic {
       incomeRows: mInc.slice().sort((a, b) => b.day - a.day).map((i) => ({ title: incLabel(i), meta: i.day + ' ' + ymShort(i.month) + (i.note ? ' · ' + i.note : '') + ' · Spent ' + fmt(incomeUsed(i.id)) + ' · Left ' + fmt(i.amount - incomeUsed(i.id)), amount: '+' + fmt(i.amount) })),
       noIncome: mInc.length === 0,
       spentTotal: fmt(spentTotal), cats: cats,
+      doExport: () => window.nwaExport(), doImport: () => window.nwaImport(),
+      hasPay: mPay.length > 0, payAmt: fmt(sum(mPay, (p) => p.amount)), paySub: Object.keys(payAll).map((k) => k + ' ' + fmt(payAll[k])).join(' · '),
       catName: s.openCat || '', catTotal: fmt(sum(catTx, (t) => t.amount)), catItems: catItems,
       catHasItems: !!curCat && curCat.items.length > 0, catTxns: catTxns, noCatTx: catTxns.length === 0,
       closeCat: () => this.setState({ openCat: null }),
@@ -1643,7 +1742,7 @@ class Component extends DCLogic {
       cDisabled: !cOk, cOpacity: cOk ? '1' : '0.45',
       saveCard: () => { if (!cOk) return;
         const id = cd.editId || ('c' + Date.now());
-        const spent = sum(s.txns.filter((t) => t.via === id), (t) => t.amount);
+        const spent = sum(s.txns.filter((t) => t.via === id), (t) => t.amount) + sum(s.payments.filter((p) => p.fromCard === id), (p) => p.amount);
         const paid = sum(s.payments.filter((p) => p.card === id), (p) => p.amount);
         const avail = cAvText === '' ? (cLim - spent + paid) : cAv;
         const opening = cLim - spent + paid - avail;
@@ -1653,10 +1752,10 @@ class Component extends DCLogic {
           this.setState({ cards: s.cards.concat([{ id: id, name: cd.name.trim(), limit: cLim, opening: opening, due: cd.due.trim() ? parseFree(cd.due) : 'Due date not set' }]), sheet: null });
         }
       },
-      pAmount: pd.amount, setPAmount: (e) => this.setState({ pDraft: Object.assign({}, pd, { amount: e.target.value }) }), pIncomeChips: pIncomeChips,
-      pDisabled: !pOk, pOpacity: pOk ? '1' : '0.45', pOver: pOver > 0, pOverText: pOverText,
+      pAmount: pd.amount, setPAmount: (e) => this.setState({ pDraft: Object.assign({}, pd, { amount: e.target.value }) }), pIncomeChips: pIncomeChips, pNoSrc: pIncomeChips.length === 0,
+      pDisabled: !pOk, pOpacity: pOk ? '1' : '0.45', pOver: pOverAll > 0, pOverText: pOverText,
       savePay: () => { if (!pOk || !curCard) return;
-        this.setState({ payments: s.payments.concat([{ id: 'p' + Date.now(), month: todayYm, day: TDd, card: curCard.id, amount: num(pd.amount), src: pd.src }]), sheet: null, month: todayYm }); },
+        this.setState({ payments: s.payments.concat([pd.src.indexOf('card:') === 0 ? { id: 'p' + Date.now(), month: todayYm, day: TDd, card: curCard.id, amount: num(pd.amount), src: '', fromCard: pd.src.slice(5) } : { id: 'p' + Date.now(), month: todayYm, day: TDd, card: curCard.id, amount: num(pd.amount), src: pd.src }]), sheet: null, month: todayYm }); },
       vAmount: vd.amount, setVAmount: (e) => this.setState({ vDraft: Object.assign({}, vd, { amount: e.target.value }) }),
       vGoalName: vGoal ? vGoal.name : '', vIncomeChips: vIncomeChips, vNoIncome: novInc.length === 0, vOver: vOver > 0, vOverText: vOverText, vDisabled: !vOk, vOpacity: vOk ? '1' : '0.45',
       saveSaving: () => { if (!vOk) return;
