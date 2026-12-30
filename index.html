@@ -60,10 +60,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 <button onClick="{{ h.toggle }}" aria-label="{{ h.aria }}" aria-pressed="{{ h.done }}" style="width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;{{h.boxStyle}}">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{h.tickColor}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 </button>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<button onClick="{{ h.edit }}" style="flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px">
 <div style="font-size:16px;font-weight:600">{{h.name}}</div>
 <div style="font-size:13px;color:#5B635F">{{h.goals}}</div>
-</div>
+</button>
 <div style="text-align:right;display:flex;flex-direction:column;gap:0">
 <div style="font-size:18px;font-weight:700;color:#9A6B0F">{{h.streak}}</div>
 <div style="font-size:11px;font-weight:500;color:#5B635F">day streak</div>
@@ -93,13 +93,22 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 <button onClick="{{ t.toggle }}" aria-label="{{ t.aria }}" aria-pressed="{{ t.done }}" style="width:44px;height:44px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;{{t.boxStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.tickColor}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 </button>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<button onClick="{{ t.edit }}" style="flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px">
 <div style="font-size:15px;font-weight:600;{{t.titleStyle}}">{{t.title}}</div>
 <div style="font-size:12px;color:#5B635F">{{t.meta}}</div>
-</div>
+</button>
 </div>
 </sc-for>
 <div style="font-size:12px;color:#5B635F;text-align:center;padding:4px 0">Missed days stay missed. Past days can't be edited.</div>
+<sc-if value="{{hasAllHabits}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:15px;font-weight:700;padding-top:8px">All habits</div>
+<sc-for list="{{allHabitRows}}" as="h" hint-placeholder-count="3">
+<button onClick="{{ h.edit }}" style="text-align:left;background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
+<div style="font-size:15px;font-weight:600">{{h.name}}</div>
+<div style="font-size:13px;color:#1F6F54;font-weight:600">Edit</div>
+</button>
+</sc-for>
+</sc-if>
 <div style="display:flex;gap:8px;padding-top:8px">
 <button onClick="{{ doExport }}" style="flex:1;height:44px;border-radius:14px;background:#fff;border:1px solid #D9DDDA;font-size:14px;font-weight:600;color:#1F6F54">Export backup</button>
 <button onClick="{{ doImport }}" style="flex:1;height:44px;border-radius:14px;background:#fff;border:1px solid #D9DDDA;font-size:14px;font-weight:600;color:#1B1F1D">Import backup</button>
@@ -299,10 +308,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 <button onClick="{{ t.toggle }}" aria-label="{{ t.aria }}" aria-pressed="{{ t.done }}" style="width:44px;height:44px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;{{t.boxStyle}}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.tickColor}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
 </button>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<button onClick="{{ t.edit }}" style="flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px">
 <div style="font-size:15px;font-weight:600;{{t.titleStyle}}">{{t.title}}</div>
 <div style="font-size:12px;color:#5B635F">{{t.meta}}</div>
-</div>
+</button>
 </div>
 </sc-for>
 </sc-if>
@@ -376,13 +385,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inhe
 <div style="background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;color:#5B635F">No income added this month. Tap Add income.</div>
 </sc-if>
 <sc-for list="{{incomeRows}}" as="t" hint-placeholder-count="2">
-<div style="background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
+<button onClick="{{ t.open }}" style="text-align:left;width:100%;background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
 <div style="font-size:15px;font-weight:600">{{t.title}}</div>
 <div style="font-size:12px;color:#5B635F">{{t.meta}}</div>
 </div>
 <div style="font-size:15px;font-weight:700;white-space:nowrap;color:#1F6F54">{{t.amount}}</div>
-</div>
+</button>
 </sc-for>
 
 <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:4px">
@@ -426,14 +435,18 @@ All categories
 <div style="font-size:13px;color:#C9CFCB">{{catName}} · {{monthLabel}}</div>
 <div style="font-size:32px;font-weight:700;letter-spacing:-0.02em">SAR {{catTotal}}</div>
 </div>
+<div style="display:flex;gap:8px">
+<button onClick="{{ renameCat }}" style="flex:1;height:44px;border-radius:14px;background:#fff;border:1px solid #D9DDDA;font-size:14px;font-weight:600;color:#1B1F1D">Rename category</button>
+<button onClick="{{ deleteCat }}" style="flex:1;height:44px;border-radius:14px;background:#FBEBDD;font-size:14px;font-weight:600;color:#B4540A">Delete category</button>
+</div>
 <sc-if value="{{catHasItems}}" hint-placeholder-val="{{ true }}">
 <h2 style="margin:0;font-size:18px;font-weight:700;padding-top:4px">Items</h2>
 <div style="background:#fff;border-radius:20px;padding:4px 16px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
 <sc-for list="{{catItems}}" as="i" hint-placeholder-count="3">
-<div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #F0EDE6;font-size:15px">
+<button onClick="{{ i.edit }}" style="text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F0EDE6;font-size:15px">
 <span style="font-weight:600">{{i.name}}</span>
-<span style="font-weight:700">{{i.total}}</span>
-</div>
+<span style="display:flex;align-items:center;gap:10px"><span style="font-weight:700">{{i.total}}</span><span style="font-size:13px;font-weight:600;color:#1F6F54">Edit</span></span>
+</button>
 </sc-for>
 </div>
 </sc-if>
@@ -443,13 +456,13 @@ All categories
 <div style="background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;color:#5B635F">No transactions in this category this month.</div>
 </sc-if>
 <sc-for list="{{catTxns}}" as="t" hint-placeholder-count="3">
-<div style="background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
+<button onClick="{{ t.open }}" style="text-align:left;width:100%;background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
 <div style="font-size:15px;font-weight:600">{{t.title}}</div>
 <div style="font-size:12px;color:#5B635F">{{t.meta}}</div>
 </div>
 <div style="font-size:15px;font-weight:700;white-space:nowrap">{{t.amount}}</div>
-</div>
+</button>
 </sc-for>
 </sc-if>
 
@@ -568,13 +581,13 @@ All cards
 <div style="background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;color:#5B635F">No purchases or payments yet.</div>
 </sc-if>
 <sc-for list="{{cardEvents}}" as="t" hint-placeholder-count="3">
-<div style="background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
+<button onClick="{{ t.open }}" style="text-align:left;width:100%;background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 1px 2px rgba(27,31,29,0.06)">
 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
 <div style="font-size:15px;font-weight:600">{{t.title}}</div>
 <div style="font-size:12px;color:#5B635F">{{t.meta}}</div>
 </div>
 <div style="font-size:15px;font-weight:700;white-space:nowrap;color:{{t.color}}">{{t.amount}}</div>
-</div>
+</button>
 </sc-for>
 </sc-if>
 
@@ -603,6 +616,9 @@ All cards
 </sc-for>
 </div>
 <div style="font-size:13px;color:#5B635F">Came from: <span style="color:#1B1F1D;font-weight:500">{{g.sources}}</span></div>
+<sc-for list="{{g.addRows}}" as="a" hint-placeholder-count="1">
+<button onClick="{{ a.open }}" style="text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#F7F5EF;font-size:13px;min-height:44px"><span>{{a.label}}</span><span style="font-weight:700;color:#B4540A">Remove</span></button>
+</sc-for>
 <sc-if value="{{g.hasSpent}}" hint-placeholder-val="{{ false }}">
 <div style="font-size:13px;color:#5B635F">Spent from it: <span style="color:#1B1F1D;font-weight:500">{{g.spentText}}</span></div>
 </sc-if>
@@ -610,7 +626,10 @@ All cards
 <button onClick="{{ g.add }}" style="flex:1;height:44px;border-radius:12px;background:#E3EFE9;color:#1F6F54;font-size:15px;font-weight:700">Add money</button>
 <button onClick="{{ g.spend }}" style="flex:1;height:44px;border-radius:12px;background:#fff;border:1.5px solid #D9D4C7;color:#1B1F1D;font-size:15px;font-weight:700">Spend</button>
 </div>
-<button onClick="{{ g.del }}" style="align-self:flex-start;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:#B4540A">Delete this item</button>
+<div style="display:flex;gap:16px">
+<button onClick="{{ g.editItem }}" style="height:44px;padding:0 4px;font-size:14px;font-weight:600;color:#1F6F54">Edit this item</button>
+<button onClick="{{ g.del }}" style="height:44px;padding:0 4px;font-size:14px;font-weight:600;color:#B4540A">Delete this item</button>
+</div>
 </div>
 </sc-for>
 <sc-if value="{{noSavings}}" hint-placeholder-val="{{ false }}">
@@ -650,7 +669,7 @@ All cards
 
 <sc-if value="{{showHabit}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="margin:0;font-size:20px;font-weight:700">New habit</h2>
+<h2 style="margin:0;font-size:20px;font-weight:700">{{hTitle}}</h2>
 <button onClick="{{ closeSheet }}" style="height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#5B635F">Cancel</button>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B635F">Habit name
@@ -673,12 +692,15 @@ All cards
 </div>
 </div>
 <div style="font-size:13px;color:#5B635F">Logged as done or not done. Missed days stay missed.</div>
-<button onClick="{{ saveHabit }}" disabled="{{ hDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{hOpacity}}">Save habit</button>
+<button onClick="{{ saveHabit }}" disabled="{{ hDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{hOpacity}}">{{hSaveLabel}}</button>
+<sc-if value="{{hIsEdit}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ deleteHabit }}" style="height:48px;border-radius:16px;background:#FBEBDD;color:#B4540A;font-size:15px;font-weight:700">Delete this habit</button>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{showTask}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="margin:0;font-size:20px;font-weight:700">New task or appointment</h2>
+<h2 style="margin:0;font-size:20px;font-weight:700">{{tSheetTitle}}</h2>
 <button onClick="{{ closeSheet }}" style="height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#5B635F">Cancel</button>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B635F">Title
@@ -720,12 +742,15 @@ All cards
 </sc-for>
 </div>
 </div>
-<button onClick="{{ saveTask }}" disabled="{{ tDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{tOpacity}}">Save task</button>
+<button onClick="{{ saveTask }}" disabled="{{ tDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{tOpacity}}">{{tSaveLabel}}</button>
+<sc-if value="{{tIsEdit}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ deleteTask }}" style="height:48px;border-radius:16px;background:#FBEBDD;color:#B4540A;font-size:15px;font-weight:700">Delete this task</button>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{showExpense}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="margin:0;font-size:20px;font-weight:700">New expense</h2>
+<h2 style="margin:0;font-size:20px;font-weight:700">{{eTitle}}</h2>
 <button onClick="{{ closeSheet }}" style="height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#5B635F">Cancel</button>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B635F">Amount (SAR)
@@ -805,12 +830,18 @@ All cards
 <sc-if value="{{eOver}}" hint-placeholder-val="{{ false }}">
 <div style="font-size:14px;font-weight:600;color:#B4540A;background:#FBEBDD;border-radius:12px;padding:10px 12px">{{eOverText}}</div>
 </sc-if>
-<button onClick="{{ saveExpense }}" disabled="{{ eDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{eOpacity}}">Save expense</button>
+<sc-if value="{{eHasHint}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:14px;font-weight:600;color:#B4540A;background:#FBEBDD;border-radius:12px;padding:10px 12px">{{eHint}}</div>
+</sc-if>
+<button onClick="{{ saveExpense }}" disabled="{{ eDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{eOpacity}}">{{eSaveLabel}}</button>
+<sc-if value="{{eIsEdit}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ deleteExpense }}" style="height:48px;border-radius:16px;background:#FBEBDD;color:#B4540A;font-size:15px;font-weight:700">Delete this expense</button>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{showIncomeSheet}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="margin:0;font-size:20px;font-weight:700">Add income</h2>
+<h2 style="margin:0;font-size:20px;font-weight:700">{{iTitle}}</h2>
 <button onClick="{{ closeSheet }}" style="height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#5B635F">Cancel</button>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B635F">Amount (SAR)
@@ -840,7 +871,10 @@ All cards
 <sc-if value="{{iHasPocket}}" hint-placeholder-val="{{ false }}">
 <div style="font-size:14px;font-weight:600;color:#9A6B0F;background:#F8EFD6;border-radius:12px;padding:10px 12px">{{iPocketText}}</div>
 </sc-if>
-<button onClick="{{ saveIncome }}" disabled="{{ iDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{iOpacity}}">Save income</button>
+<button onClick="{{ saveIncome }}" disabled="{{ iDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{iOpacity}}">{{iSaveLabel}}</button>
+<sc-if value="{{iIsEdit}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ deleteIncome }}" style="height:48px;border-radius:16px;background:#FBEBDD;color:#B4540A;font-size:15px;font-weight:700">Delete this income</button>
+</sc-if>
 </sc-if>
 <sc-if value="{{showCatSheet}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
@@ -884,7 +918,7 @@ All cards
 
 <sc-if value="{{showNewSavingSheet}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="margin:0;font-size:20px;font-weight:700">New savings item</h2>
+<h2 style="margin:0;font-size:20px;font-weight:700">{{gTitle}}</h2>
 <button onClick="{{ closeSheet }}" style="height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#5B635F">Cancel</button>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5B635F">Name
@@ -914,7 +948,7 @@ All cards
 </sc-for>
 </div>
 </div>
-<button onClick="{{ saveNewSaving }}" disabled="{{ gDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{gOpacity}}">Save savings item</button>
+<button onClick="{{ saveNewSaving }}" disabled="{{ gDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{gOpacity}}">{{gSaveLabel}}</button>
 </sc-if>
 <sc-if value="{{showDelSavingSheet}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center">
@@ -945,6 +979,9 @@ All cards
 </label>
 <div style="font-size:13px;color:#5B635F">{{cHelp}}</div>
 <button onClick="{{ saveCard }}" disabled="{{ cDisabled }}" style="height:52px;border-radius:16px;background:#1F6F54;color:#fff;font-size:16px;font-weight:700;opacity:{{cOpacity}}">{{cSaveLabel}}</button>
+<sc-if value="{{cIsEdit}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ deleteCard }}" style="height:48px;border-radius:16px;background:#FBEBDD;color:#B4540A;font-size:15px;font-weight:700">Delete this card</button>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{showPaySheet}}" hint-placeholder-val="{{ false }}">
@@ -1228,11 +1265,13 @@ class Component extends DCLogic {
     const weekStart = addDays(todayIso, -isoDow(todayIso));
     const todayHabits = allHabits.filter((h) => hasDay(h, isoDow(todayIso)));
     const isDoneToday = (h) => !!(s.log[todayIso] && s.log[todayIso][h.id]);
+    const openHabitEdit = (h) => () => this.setState({ sheet: 'habit', hDraft: { name: h.name, goals: h.goalNames.slice(), days: h.days.slice(), editId: h.id } });
+    const allHabitRows = allHabits.map((h) => ({ name: h.name, edit: openHabitEdit(h) }));
     const habits = todayHabits.map((h) => {
       const isDone = isDoneToday(h);
       const kinds = [0,1,2,3,4,5,6].map((i) => stIso(h, addDays(weekStart, i)));
       return {
-        name: h.name, goals: h.goalNames.filter((n) => goalNames.indexOf(n) >= 0).length ? h.goalNames.filter((n) => goalNames.indexOf(n) >= 0).join(', ') : 'No goal linked',
+        edit: openHabitEdit(h), name: h.name, goals: h.goalNames.filter((n) => goalNames.indexOf(n) >= 0).length ? h.goalNames.filter((n) => goalNames.indexOf(n) >= 0).join(', ') : 'No goal linked',
         streak: streakOf(h), done: isDone,
         aria: (isDone ? 'Mark not done: ' : 'Mark done: ') + h.name,
         boxStyle: isDone ? 'background:' + GREEN + ';' : 'background:#fff;border:2px solid #9AA39E;',
@@ -1358,6 +1397,7 @@ class Component extends DCLogic {
         boxStyle: t.done ? 'background:' + GREEN + ';' : 'background:#fff;border:2px solid #9AA39E;',
         tickColor: t.done ? '#fff' : '#C9CFCB',
         titleStyle: t.done ? 'text-decoration:line-through;color:#5B635F;' : '',
+        edit: () => this.setState({ sheet: 'task', tDraft: { title: t.title, date: t.date, dateText: '', time: t.time || 'No time', reminder: t.reminder || 'None', notes: t.notes || '', goal: t.goal || '', editId: t.id } }),
         toggle: () => this.setState({ tasks: s.tasks.map((x) => x.id === t.id ? Object.assign({}, x, { done: !x.done }) : x) }) };
     };
     const calYm = s.calYm || todayYm; const cq = ymParts(calYm);
@@ -1436,13 +1476,23 @@ class Component extends DCLogic {
     });
     const curCat = catDefs.filter((c) => c.name === s.openCat)[0];
     const catTx = curCat ? mTx.filter((t) => t.cat === curCat.name) : [];
-    const catItems = curCat ? curCat.items.map((it) => ({ name: it, total: fmt(sum(catTx.filter((t) => t.item === it), (t) => t.amount)) })) : [];
+    const editItem = (it) => () => { const cn = curCat.name;
+      const v = window.prompt('Edit the item name. To delete it, clear the text and press OK.', it); if (v === null) return;
+      const nn = v.trim();
+      if (nn === it) return;
+      if (nn === '') { if (s.txns.some((x) => x.cat === cn && x.item === it)) { window.alert('Some expenses use this item. Edit or delete them first.'); return; }
+        if (window.confirm('Delete the item "' + it + '"?')) this.setState({ cats: s.cats.map((c) => c.name === cn ? Object.assign({}, c, { items: c.items.filter((x) => x !== it) }) : c) }); return; }
+      if (curCat.items.indexOf(nn) >= 0) { window.alert('This item already exists.'); return; }
+      this.setState({ cats: s.cats.map((c) => c.name === cn ? Object.assign({}, c, { items: c.items.map((x) => x === it ? nn : x) }) : c), txns: s.txns.map((x) => x.cat === cn && x.item === it ? Object.assign({}, x, { item: nn }) : x) }); };
+    const catItems = curCat ? curCat.items.map((it) => ({ name: it, edit: editItem(it), total: fmt(sum(catTx.filter((t) => t.item === it), (t) => t.amount)) })) : [];
+    const openTxEdit = (t) => () => this.setState({ sheet: 'expense', eDraft: { amount: String(t.amount), cat: t.cat, item: t.item || '', date: t.month + '-' + pad(t.day), dateText: pad(t.day) + '/' + t.month.slice(5, 7) + '/' + t.month.slice(0, 4), via: t.via, src: t.src || '', note: t.note || '', inst: t.inst || '', editId: t.id } });
+    const delPay = (p) => () => { if (window.confirm('Delete this payment?')) this.setState({ payments: s.payments.filter((x) => x.id !== p.id) }); };
     const txRow = (t) => {
       const parts = [t.day + ' ' + ymShort(t.month)];
       if (t.note) parts.push(t.note);
       parts.push(t.via === 'income' ? 'From ' + incLabelById(t.src) : (t.via === 'saving' ? 'From ' + savingName(t.src) : cardName(t.via)));
       if (t.inst) parts.push('Installment: ' + t.inst);
-      return { title: t.item || t.cat, meta: parts.join(' · '), amount: fmt(t.amount) };
+      return { title: t.item || t.cat, meta: parts.join(' · '), amount: fmt(t.amount), open: openTxEdit(t) };
     };
     const catTxns = catTx.slice().sort((a, b) => b.day - a.day).map(txRow);
 
@@ -1468,8 +1518,8 @@ class Component extends DCLogic {
     let cardEvents = [];
     if (curCard) {
       const ev = s.txns.filter((t) => t.via === curCard.id).map((t) => ({ m: t.month, d: t.day, r: Object.assign(txRow(t), { amount: '-' + fmt(t.amount), color: '#1B1F1D', title: (t.item || t.cat) + (t.note ? ' · ' + t.note : '') }) }))
-        .concat(s.payments.filter((p) => p.card === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Payment', meta: p.day + ' ' + ymShort(p.month) + ' · From ' + (p.fromCard ? cardName(p.fromCard) : incLabelById(p.src)), amount: '+' + fmt(p.amount), color: GREEN } })))
-        .concat(s.payments.filter((p) => p.fromCard === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Paid ' + cardName(p.card), meta: p.day + ' ' + ymShort(p.month), amount: '-' + fmt(p.amount), color: '#1B1F1D' } })));
+        .concat(s.payments.filter((p) => p.card === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Payment', meta: p.day + ' ' + ymShort(p.month) + ' · From ' + (p.fromCard ? cardName(p.fromCard) : incLabelById(p.src)), amount: '+' + fmt(p.amount), color: GREEN, open: delPay(p) } })))
+        .concat(s.payments.filter((p) => p.fromCard === curCard.id).map((p) => ({ m: p.month, d: p.day, r: { title: 'Paid ' + cardName(p.card), meta: p.day + ' ' + ymShort(p.month), amount: '-' + fmt(p.amount), color: '#1B1F1D', open: delPay(p) } })));
       ev.sort((a, b) => (a.m === b.m ? b.d - a.d : (a.m < b.m ? 1 : -1)));
       cardEvents = ev.map((e) => e.r);
     }
@@ -1488,7 +1538,10 @@ class Component extends DCLogic {
         else months.push({ label: ymShort(m), status: 'Missed', color: '#B4540A', bg: '#FBEBDD' });
       }
       const missedN = months.filter((x) => x.status === 'Missed').length;
-      return { months: months, hasMissed: missedN > 0, missedText: missedN === 1 ? 'You missed 1 month' : 'You missed ' + missedN + ' months', sources: srcParts.length ? srcParts.join(' · ') : 'Nothing added yet', hasSpent: spent > 0, spentText: 'SAR ' + fmt(spent),
+      const addRows = s.adds.filter((a) => a.saving === g.id).sort((a, b) => (a.month < b.month ? 1 : -1)).map((a) => ({ label: ymShort(a.month) + ' · SAR ' + fmt(a.amount) + ' · From ' + incLabelById(a.src),
+        open: () => { if (window.confirm('Remove this amount from ' + g.name + '?')) this.setState({ adds: s.adds.filter((x) => x.id !== a.id) }); } }));
+      return { addRows: addRows, editItem: () => this.setState({ sheet: 'newsaving', gDraft: { name: g.name, target: g.target > 0 ? String(g.target) : '', goal: g.goal || '', pocket: !!g.pocket, monthly: g.monthly > 0 ? String(g.monthly) : '', editId: g.id } }),
+        months: months, hasMissed: missedN > 0, missedText: missedN === 1 ? 'You missed 1 month' : 'You missed ' + missedN + ' months', sources: srcParts.length ? srcParts.join(' · ') : 'Nothing added yet', hasSpent: spent > 0, spentText: 'SAR ' + fmt(spent),
         name: g.name, isPocket: !!g.pocket, pocketText: 'Monthly for me: SAR ' + fmt(g.monthly || 0) + '. What you don\'t spend stays here.', goalText: g.goal ? 'Goal: ' + g.goal : 'No goal linked',
         line: 'SAR ' + fmt(saved) + (hasT ? ' of ' + fmt(g.target) : ''),
         pct: hasT ? Math.max(0, Math.min(100, Math.round((saved / g.target) * 100))) + '%' : '0%', pctText: hasT ? Math.max(0, Math.min(100, Math.round((saved / g.target) * 100))) + '%' : '',
@@ -1661,7 +1714,7 @@ class Component extends DCLogic {
       monthLabel: ymLong(mk), prevOpacity: '1', nextOpacity: '1',
       prevMonth: () => this.setState({ month: shiftYm(mk, -1) }), nextMonth: () => this.setState({ month: shiftYm(mk, 1) }),
       incomeLeft: fmt(incomeLeft), incomeAmt: fmt(incomeTotal), outAmt: fmt(outIncome + outPay + outAdds), cardAmt: fmt(cardSpend),
-      incomeRows: mInc.slice().sort((a, b) => b.day - a.day).map((i) => ({ title: incLabel(i), meta: i.day + ' ' + ymShort(i.month) + (i.note ? ' · ' + i.note : '') + ' · Spent ' + fmt(incomeUsed(i.id)) + ' · Left ' + fmt(i.amount - incomeUsed(i.id)), amount: '+' + fmt(i.amount) })),
+      incomeRows: mInc.slice().sort((a, b) => b.day - a.day).map((i) => ({ open: () => this.setState({ sheet: 'income', iDraft: { amount: String(i.amount), type: ['Salary','Bonus','Gift'].indexOf(i.type) >= 0 ? i.type : '', typeText: ['Salary','Bonus','Gift'].indexOf(i.type) >= 0 ? '' : i.type, date: i.month + '-' + pad(i.day), dateText: pad(i.day) + '/' + i.month.slice(5, 7) + '/' + i.month.slice(0, 4), note: i.note || '', editId: i.id } }), title: incLabel(i), meta: i.day + ' ' + ymShort(i.month) + (i.note ? ' · ' + i.note : '') + ' · Spent ' + fmt(incomeUsed(i.id)) + ' · Left ' + fmt(i.amount - incomeUsed(i.id)), amount: '+' + fmt(i.amount) })),
       noIncome: mInc.length === 0,
       spentTotal: fmt(spentTotal), cats: cats,
       doExport: () => window.nwaExport(), doImport: () => window.nwaImport(),
@@ -1689,8 +1742,19 @@ class Component extends DCLogic {
       gKindChips: gKindChips, gIsPocket: !!gd.pocket, gNotPocket: !gd.pocket, gMonthly: gd.monthly, setGMonthly: (e) => this.setState({ gDraft: Object.assign({}, gd, { monthly: e.target.value }) }),
       gTarget: gd.target, setGTarget: (e) => this.setState({ gDraft: Object.assign({}, gd, { target: e.target.value }) }),
       gGoalChips: gGoalChips, gDisabled: !gOk, gOpacity: gOk ? '1' : '0.45',
-      saveNewSaving: () => { if (!gOk) return; this.setState({ savings: s.savings.concat([{ id: 's' + Date.now(), name: gd.name.trim(), goal: gd.goal, target: gd.pocket ? 0 : num(gd.target), base: 0, since: todayYm, pocket: !!gd.pocket, monthly: gd.pocket ? num(gd.monthly) : 0 }]), sheet: null }); },
+      gTitle: gd.editId ? 'Edit savings item' : 'New savings item', gSaveLabel: gd.editId ? 'Save changes' : 'Save savings item',
+      saveNewSaving: () => { if (!gOk) return;
+        if (gd.editId) { this.setState({ savings: s.savings.map((x) => x.id === gd.editId ? Object.assign({}, x, { name: gd.name.trim(), goal: gd.goal, target: gd.pocket ? 0 : num(gd.target), pocket: !!gd.pocket, monthly: gd.pocket ? num(gd.monthly) : 0 }) : x), sheet: null }); return; }
+        this.setState({ savings: s.savings.concat([{ id: 's' + Date.now(), name: gd.name.trim(), goal: gd.goal, target: gd.pocket ? 0 : num(gd.target), base: 0, since: todayYm, pocket: !!gd.pocket, monthly: gd.pocket ? num(gd.monthly) : 0 }]), sheet: null }); },
       openCatSheet: () => this.setState({ sheet: 'cat', nDraft: { name: '' } }),
+      renameCat: () => { if (!curCat) return; const old = curCat.name;
+        const v = window.prompt('New category name', old); if (v === null) return; const nn = v.trim();
+        if (!nn || nn === old) return; if (s.cats.some((c) => c.name === nn)) { window.alert('A category with this name already exists.'); return; }
+        this.setState({ cats: s.cats.map((c) => c.name === old ? Object.assign({}, c, { name: nn }) : c), txns: s.txns.map((x) => x.cat === old ? Object.assign({}, x, { cat: nn }) : x), openCat: nn }); },
+      deleteCat: () => { if (!curCat) return; const old = curCat.name;
+        const n = s.txns.filter((x) => x.cat === old).length;
+        if (n > 0) { window.alert('This category has ' + n + ' expense' + (n > 1 ? 's' : '') + ' in total. Delete or move them first, then delete the category.'); return; }
+        if (window.confirm('Delete the category "' + old + '"?')) this.setState({ cats: s.cats.filter((c) => c.name !== old), openCat: '' }); },
       openItemSheet: () => this.setState({ sheet: 'item', nDraft: { name: '' } }),
       addItemLabel: curCat && curCat.items.length === 0 ? 'Add items to this category' : 'Add an item',
       nName: nd.name, setNName: (e) => this.setState({ nDraft: { name: e.target.value } }), nDisabled: !nOk, nOpacity: nOk ? '1' : '0.45',
@@ -1701,6 +1765,11 @@ class Component extends DCLogic {
       openIncome: () => this.setState({ sheet: 'income', iDraft: { amount: '', type: '', typeText: '', date: '', dateText: '', note: '' } }),
       openCardSheet: () => this.setState({ sheet: 'card', cDraft: { name: '', limit: '', avail: '', due: '', editId: '' } }),
       openEditCard: () => { if (!curCard) return; this.setState({ sheet: 'card', cDraft: { name: curCard.name, limit: String(curCard.limit), avail: String(dk.remaining), due: '', editId: curCard.id } }); },
+      cIsEdit: !!cd.editId,
+      deleteCard: () => { if (!cd.editId) return; const id = cd.editId;
+        const n = s.txns.filter((x) => x.via === id).length + s.payments.filter((x) => x.card === id || x.fromCard === id).length;
+        if (n > 0) { window.alert('This card has ' + n + ' purchase' + (n > 1 ? 's' : '') + ' or payment' + (n > 1 ? 's' : '') + ' recorded. Delete those first, then delete the card.'); return; }
+        if (window.confirm('Delete this card?')) this.setState({ cards: s.cards.filter((x) => x.id !== id), openCard: '', sheet: null }); },
       cTitle: cd.editId ? 'Edit card' : 'Add a card', cSaveLabel: cd.editId ? 'Save changes' : 'Save card', cHelp: cHelp,
       cDue: cd.due, setCDue: (e) => this.setState({ cDraft: Object.assign({}, cd, { due: e.target.value }) }),
       dueText: s.dueText, setDueText: (e) => this.setState({ dueText: e.target.value }), dueDisabled: !dueParsed, dueOpacity: dueParsed ? '1' : '0.45',
@@ -1709,7 +1778,15 @@ class Component extends DCLogic {
       openPay: () => this.setState({ sheet: 'pay', pDraft: { amount: '', src: defaultSrc } }),
       hName: hd.name, setHName: (e) => this.setState({ hDraft: Object.assign({}, hd, { name: e.target.value }) }),
       hGoalChips: hGoalChips, hDayChips: hDayChips, hDisabled: !hOk, hOpacity: hOk ? '1' : '0.45',
+      hTitle: hd.editId ? 'Edit habit' : 'New habit', hSaveLabel: hd.editId ? 'Save changes' : 'Save habit', hIsEdit: !!hd.editId,
+      hasAllHabits: allHabits.length > 0, allHabitRows: allHabitRows,
+      deleteHabit: () => { if (!hd.editId) return; if (!window.confirm('Delete this habit and all its history?')) return;
+        const nl = {}; Object.keys(s.log).forEach((d) => { const o = Object.assign({}, s.log[d]); delete o[hd.editId]; nl[d] = o; });
+        this.setState({ habits: s.habits.filter((x) => x.id !== hd.editId), log: nl, sheet: null }); },
+      tSheetTitle: td.editId ? 'Edit task' : 'New task or appointment', tSaveLabel: td.editId ? 'Save changes' : 'Save task', tIsEdit: !!td.editId,
+      deleteTask: () => { if (!td.editId) return; if (window.confirm('Delete this task?')) this.setState({ tasks: s.tasks.filter((x) => x.id !== td.editId), sheet: null }); },
       saveHabit: () => { if (!hOk) return; const id = 'h' + Date.now();
+        if (hd.editId) { this.setState({ habits: s.habits.map((x) => x.id === hd.editId ? Object.assign({}, x, { name: hd.name.trim(), goalNames: hd.goals, days: hd.days }) : x), sheet: null }); return; }
         this.setState({ habits: s.habits.concat([{ id: id, name: hd.name.trim(), goalNames: hd.goals, days: hd.days, created: todayIso }]),
           sheet: null, tab: 'today' }); },
       tTitle: td.title, setTTitle: (e) => this.setState({ tDraft: Object.assign({}, td, { title: e.target.value }) }),
@@ -1717,6 +1794,7 @@ class Component extends DCLogic {
       tDateChips: tDateChips, tDateText: td.dateText, setTDateText: (e) => this.setState({ tDraft: Object.assign({}, td, { dateText: e.target.value }) }), tTimeChips: tTimeChips, tRemChips: tRemChips, tGoalChips: tGoalChips,
       tDisabled: !tOk, tOpacity: tOk ? '1' : '0.45',
       saveTask: () => { if (!tOk) return;
+        if (td.editId) { this.setState({ tasks: s.tasks.map((x) => x.id === td.editId ? Object.assign({}, x, { title: td.title.trim(), date: tDate, time: td.time === 'No time' ? '' : td.time, reminder: td.reminder, notes: td.notes.trim(), goal: td.goal }) : x), sheet: null, selDate: tDate, calYm: tDate.slice(0, 7) }); return; }
         this.setState({ tasks: s.tasks.concat([{ id: 't' + Date.now(), title: td.title.trim(), date: tDate, time: td.time === 'No time' ? '' : td.time, reminder: td.reminder, notes: td.notes.trim(), goal: td.goal, done: false }]),
           sheet: null, selDate: tDate, calYm: tDate.slice(0, 7) }); },
       eAmount: ed.amount, setEAmount: (e) => this.setState({ eDraft: Object.assign({}, ed, { amount: e.target.value }) }),
@@ -1724,16 +1802,27 @@ class Component extends DCLogic {
       eInst: ed.inst, setEInst: (e) => this.setState({ eDraft: Object.assign({}, ed, { inst: e.target.value }) }),
       eCatChips: eCatChips, eItemChips: eItemChips, eDateChips: eDateChips, eDateText: ed.dateText, setEDateText: (e) => this.setState({ eDraft: Object.assign({}, ed, { dateText: e.target.value }) }), eIncomeChips: eIncomeChips, eCardChips: eCardChips, eNoIncome: novInc.length === 0,
       eShowItems: eHasItems, eNoCat: !eCat, eIsCard: ed.via !== 'income' && ed.via !== 'saving', eSavingChips: eSavingChips, eHasSavings: s.savings.length > 0,
+      eHasHint: !eOk, eHint: !(num(ed.amount) > 0) ? 'Enter the amount.' : (!eCat ? 'Tap a category above (for example ' + (catDefs.length ? catDefs[0].name : 'Loan') + ') to continue.' : (eHasItems && ed.item === '' ? 'Pick an item inside ' + eCat.name + ' to continue.' : 'Choose where the money comes from.')),
       eDisabled: !eOk, eOpacity: eOk ? '1' : '0.45', eOver: eOver > 0, eOverText: eOverText,
+      eTitle: ed.editId ? 'Edit expense' : 'New expense', eSaveLabel: ed.editId ? 'Save changes' : 'Save expense', eIsEdit: !!ed.editId,
+      deleteExpense: () => { if (!ed.editId) return; if (window.confirm('Delete this expense?')) this.setState({ txns: s.txns.filter((x) => x.id !== ed.editId), sheet: null }); },
       saveExpense: () => { if (!eOk) return;
-        this.setState({ txns: s.txns.concat([{ id: 'x' + Date.now(), month: eWhen.month, day: eWhen.day, amount: num(ed.amount), cat: ed.cat, item: ed.item, via: ed.via, src: (ed.via === 'income' || ed.via === 'saving') ? ed.src : '', note: ed.note.trim(), inst: (ed.via === 'income' || ed.via === 'saving') ? '' : ed.inst.trim() }]),
+        this.setState({ txns: s.txns.filter((x) => x.id !== ed.editId).concat([{ id: ed.editId || ('x' + Date.now()), month: eWhen.month, day: eWhen.day, amount: num(ed.amount), cat: ed.cat, item: ed.item, via: ed.via, src: (ed.via === 'income' || ed.via === 'saving') ? ed.src : '', note: ed.note.trim(), inst: (ed.via === 'income' || ed.via === 'saving') ? '' : ed.inst.trim() }]),
           sheet: null, month: eWhen.month }); },
       iAmount: idr.amount, setIAmount: (e) => this.setState({ iDraft: Object.assign({}, idr, { amount: e.target.value }) }),
       iNote: idr.note, setINote: (e) => this.setState({ iDraft: Object.assign({}, idr, { note: e.target.value }) }),
       iTypeChips: iTypeChips, iDateChips: iDateChips,
       iTypeText: idr.typeText, setITypeText: (e) => this.setState({ iDraft: Object.assign({}, idr, { typeText: e.target.value }) }),
-      iDateText: idr.dateText, setIDateText: (e) => this.setState({ iDraft: Object.assign({}, idr, { dateText: e.target.value }) }), iPocketText: iPocketText, iHasPocket: iPocketText !== '', iDisabled: !iOk, iOpacity: iOk ? '1' : '0.45',
+      iDateText: idr.dateText, setIDateText: (e) => this.setState({ iDraft: Object.assign({}, idr, { dateText: e.target.value }) }), iPocketText: iPocketText, iHasPocket: iPocketText !== '' && !idr.editId, iDisabled: !iOk, iOpacity: iOk ? '1' : '0.45',
+      iTitle: idr.editId ? 'Edit income' : 'Add income', iSaveLabel: idr.editId ? 'Save changes' : 'Save income', iIsEdit: !!idr.editId,
+      deleteIncome: () => { if (!idr.editId) return; const id = idr.editId;
+        const nTx = s.txns.filter((x) => x.via === 'income' && x.src === id).length, nPay = s.payments.filter((x) => x.src === id).length;
+        if (nTx + nPay > 0) { window.alert('This income paid for ' + (nTx + nPay) + ' expense or card payment' + (nTx + nPay > 1 ? 's' : '') + '. Delete or move those first, then delete the income.'); return; }
+        const nAdd = s.adds.filter((x) => x.src === id).length;
+        if (!window.confirm('Delete this income?' + (nAdd ? ' The ' + nAdd + ' savings amount' + (nAdd > 1 ? 's' : '') + ' added from it will be removed too.' : ''))) return;
+        this.setState({ incomes: s.incomes.filter((x) => x.id !== id), adds: s.adds.filter((x) => x.src !== id), sheet: null }); },
       saveIncome: () => { if (!iOk) return;
+        if (idr.editId) { this.setState({ incomes: s.incomes.map((x) => x.id === idr.editId ? Object.assign({}, x, { month: iWhen.month, day: iWhen.day, type: iType, amount: num(idr.amount), note: idr.note.trim() }) : x), sheet: null, month: iWhen.month }); return; }
         const newId = 'i' + Date.now();
         const pockAdds = iType === 'Salary' ? pockets.map((pk, k) => ({ id: 'a' + Date.now() + k, month: iWhen.month, saving: pk.id, amount: pk.monthly, src: newId })) : [];
         this.setState({ adds: s.adds.concat(pockAdds), incomes: s.incomes.concat([{ id: newId, month: iWhen.month, day: iWhen.day, type: iType, amount: num(idr.amount), note: idr.note.trim() }]), sheet: null, month: iWhen.month }); },
